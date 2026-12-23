@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esports Leaderboard Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="theme-default">
+    <!-- Dynamic Ambient Background Aurora -->
+    <div class="aurora-container" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Application Root -->
+    <div id="app" class="app-shell">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav glass-panel">
+            <div class="nav-left">
+                <button id="btn-nav-back" class="nav-btn glass-btn back-btn hidden" onclick="app.navigateBack()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="brand-group">
+                    <div class="brand-icon-pulse">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34c3.27-.79 5-3.4 5-6.66V3H5v5c0 3.26 1.73 5.87 5 6.66z" />
+                        </svg>
+                    </div>
+                    <div class="brand-titles">
+                        <h1 class="brand-title">ESPORTS ARENA</h1>
+                        <span class="brand-sub">Leaderboard & Tournament Engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div id="active-breadcrumb" class="breadcrumb-tag hidden">
+                    <span id="breadcrumb-game" class="badge-pill">BGMI</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <span id="breadcrumb-title" class="breadcrumb-name">Grand Finals 2026</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button id="btn-broadcast-mode" class="nav-btn glass-btn" onclick="app.toggleBroadcastMode()"
+                    title="Toggle Big Screen / TV Display Mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
+                        <polyline points="17 2 12 7 7 2" />
+                    </svg>
+                    <span class="btn-text">Stage Mode</span>
+                </button>
+                <button id="btn-scoring-rules" class="nav-btn glass-btn" onclick="app.openScoringModal()"
+                    title="View Official Esports Scoring Rules">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                    <span class="btn-text">Scoring Rules</span>
+                </button>
+                <button id="btn-fullscreen" class="nav-btn glass-btn icon-only" onclick="app.toggleFullscreen()"
+                    title="Toggle Fullscreen (F11)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content-wrapper">
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SCREEN 1: GAME SELECTION                       -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section id="screen-games" class="screen-view active">
+                <div class="hero-header text-center">
+                    <div class="hero-badge">SELECT DISCIPLINE</div>
+                    <h2 class="hero-title">CHOOSE YOUR ESPORTS TITLE</h2>
+                    <p class="hero-desc">Select an official esports title to manage tournaments, input match scores, and
+                        generate live broadcast leaderboards.</p>
+                </div>
+
+                <div class="games-grid">
+                    <!-- Free Fire Card -->
+                    <div class="game-card glass-panel ff-card" onclick="app.selectGame('Free Fire')">
+                        <div class="card-glow-layer"></div>
+                        <div class="game-badge-chip ff-badge">OFFICIAL ESPORTS</div>
+                        <div class="game-card-content">
+                            <div class="game-icon-orb ff-orb">
+                                <span class="game-emoji">🔥</span>
+                            </div>
+                            <h3 class="game-name">FREE FIRE</h3>
+                            <div class="game-subtitle">Battle Royale Series</div>
+                            <div class="game-specs">
+                                <div class="spec-item">
+                                    <span class="spec-label">Lobby Capacity</span>
+                                    <span class="spec-val">12 Teams</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">1st Place Bonus</span>
+                                    <span class="spec-val highlight-gold">12 Pts</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Kill Value</span>
+                                    <span class="spec-val highlight-green">1 Pt / Frag</span>
+                                </div>
+                            </div>
+                            <div class="card-footer-action">
+                                <span class="saved-count" id="ff-tournaments-count">0 Tournaments</span>
+                                <span class="action-arrow">Manage &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BGMI Card -->
+                    <div class="game-card glass-panel bgmi-card" onclick="app.selectGame('BGMI')">
+                        <div class="card-glow-layer"></div>
+                        <div class="game-badge-chip bgmi-badge">BGIS / BMPS STANDARD</div>
+                        <div class="game-card-content">
+                            <div class="game-icon-orb bgmi-orb">
+                                <span class="game-emoji">🎯</span>
+                            </div>
+                            <h3 class="game-name">BGMI</h3>
+                            <div class="game-subtitle">Battlegrounds Mobile India</div>
+                            <div class="game-specs">
+                                <div class="spec-item">
+                                    <span class="spec-label">Lobby Capacity</span>
+                                    <span class="spec-val">16 Teams</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Chicken Dinner</span>
+                                    <span class="spec-val highlight-gold">15 Pts</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Kill Value</span>
+                                    <span class="spec-val highlight-green">1 Pt / Frag</span>
+                                </div>
+                            </div>
+                            <div class="card-footer-action">
+                                <span class="saved-count" id="bgmi-tournaments-count">0 Tournaments</span>
+                                <span class="action-arrow">Manage &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SCREEN 2: TOURNAMENT LIST                      -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section id="screen-tournaments" class="screen-view">
+                <div class="section-topbar">
+                    <div class="section-heading">
+                        <span id="tournaments-game-chip" class="badge-pill bgmi-badge">BGMI</span>
+                        <h2 class="section-title">ACTIVE TOURNAMENTS</h2>
+                        <p class="section-subtitle">Select an existing tournament to edit match points or create a brand
+                            new tournament.</p>
+                    </div>
+                    <button class="primary-btn glow-btn" onclick="app.startCreateWizard()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>New Tournament</span>
+                    </button>
+                </div>
+
+                <div id="tournaments-container" class="tournaments-grid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="tournaments-empty-state" class="empty-state glass-panel hidden">
+                    <div class="empty-icon-box">🏆</div>
+                    <h3>No Tournaments Found</h3>
+                    <p>You haven't created any tournaments for this title yet. Click the button below to set up your
+                        teams and matches.</p>
+                    <button class="primary-btn glow-btn" onclick="app.startCreateWizard()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        <span>Create First Tournament</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SCREEN 3: WIZARD SETUP                         -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section id="screen-wizard" class="screen-view">
+                <div class="wizard-container glass-panel">
+                    <!-- Progress Stepper -->
+                    <div class="wizard-stepper">
+                        <div class="step-indicator active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span class="step-label">Name</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="2">
+                            <span class="step-num">2</span>
+                            <span class="step-label">Teams</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="3">
+                            <span class="step-num">3</span>
+                            <span class="step-label">Roster</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="4">
+                            <span class="step-num">4</span>
+                            <span class="step-label">Matches</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Tournament Name -->
+                    <div class="wizard-step-pane active" id="wizard-step-1">
+                        <div class="step-intro">
+                            <span class="step-tag">STEP 1 OF 4</span>
+                            <h3 class="step-heading">What is the Tournament Name?</h3>
+                            <p class="step-desc">Enter an official name for your event or scrimmage series.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wizard-tournament-name">Tournament Title</label>
+                            <input type="text" id="wizard-tournament-name" class="glass-input big-input"
+                                placeholder="e.g. Scrims Daily Finals / PMGC Stage 1" autofocus>
+                        </div>
+                        <div class="quick-tags">
+                            <span class="quick-tag-label">Quick Suggestions:</span>
+                            <button type="button" class="tag-chip"
+                                onclick="app.setWizardName('Daily Scrims Grand Finals')">Daily Scrims</button>
+                            <button type="button" class="tag-chip"
+                                onclick="app.setWizardName('Championship Stage 1')">Championship Stage 1</button>
+                            <button type="button" class="tag-chip"
+                                onclick="app.setWizardName('Weekly Elite Cup')">Weekly Elite Cup</button>
+                        </div>
+                        <div class="wizard-actions">
+                            <button class="nav-btn glass-btn" onclick="app.cancelWizard()">Cancel</button>
+                            <button class="primary-btn glow-btn" onclick="app.wizardNext(2)">
+                                <span>Next: Select Teams &rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Total Teams -->
+                    <div class="wizard-step-pane" id="wizard-step-2">
+                        <div class="step-intro">
+                            <span class="step-tag">STEP 2 OF 4</span>
+                            <h3 class="step-heading">How Many Teams are Playing?</h3>
+                            <p class="step-desc" id="wizard-max-teams-desc">Choose the number of competing squads.</p>
+                        </div>
+                        <div class="team-count-selector" id="team-count-options">
+                            <!-- Populated with pills like 8, 10, 12, 16 -->
+                        </div>
+                        <div class="form-group custom-count-box">
+                            <label class="form-label" for="wizard-custom-teams">Or Enter Custom Number:</label>
+                            <input type="number" id="wizard-custom-teams" class="glass-input" min="2" max="16"
+                                value="10">
+                        </div>
+                        <div class="wizard-actions">
+                            <button class="nav-btn glass-btn" onclick="app.wizardNext(1)">&larr; Back</button>
+                            <button class="primary-btn glow-btn" onclick="app.wizardNext(3)">
+                                <span>Next: Name Teams &rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Team Names -->
+                    <div class="wizard-step-pane" id="wizard-step-3">
+                        <div class="step-intro">
+                            <div class="flex-between">
+                                <div>
+                                    <span class="step-tag">STEP 3 OF 4</span>
+                                    <h3 class="step-heading">Name Competing Squads</h3>
+                                    <p class="step-desc">Customize each team's display tag.</p>
+                                </div>
+                                <div class="auto-fill-tools">
+                                    <button type="button" class="glass-btn small-btn"
+                                        onclick="app.autofillEsportsNames()">Auto-Fill Pro Teams</button>
+                                    <button type="button" class="glass-btn small-btn"
+                                        onclick="app.autofillAlphabetNames()">Auto-Fill Alpha/Beta</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-inputs-grid" id="wizard-team-inputs">
+                            <!-- Team inputs generated dynamically -->
+                        </div>
+                        <div class="wizard-actions">
+                            <button class="nav-btn glass-btn" onclick="app.wizardNext(2)">&larr; Back</button>
+                            <button class="primary-btn glow-btn" onclick="app.wizardNext(4)">
+                                <span>Next: Matches &rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Number of Matches & Review -->
+                    <div class="wizard-step-pane" id="wizard-step-4">
+                        <div class="step-intro">
+                            <span class="step-tag">STEP 4 OF 4</span>
+                            <h3 class="step-heading">How Many Matches Will Be Played?</h3>
+                            <p class="step-desc">Leaderboard will automatically build dedicated scoring tabs for each
+                                match plus the Overall Standings.</p>
+                        </div>
+
+                        <div class="match-count-selector" id="match-count-options">
+                            <button type="button" class="match-pill" onclick="app.setMatchCount(2)">2 Matches</button>
+                            <button type="button" class="match-pill active" onclick="app.setMatchCount(3)">3
+                                Matches</button>
+                            <button type="button" class="match-pill" onclick="app.setMatchCount(4)">4 Matches</button>
+                            <button type="button" class="match-pill" onclick="app.setMatchCount(5)">5 Matches</button>
+                            <button type="button" class="match-pill" onclick="app.setMatchCount(6)">6 Matches</button>
+                        </div>
+
+                        <div class="form-group custom-count-box">
+                            <label class="form-label" for="wizard-custom-matches">Custom Match Count:</label>
+                            <input type="number" id="wizard-custom-matches" class="glass-input" min="1" max="15"
+                                value="3">
+                        </div>
+
+                        <!-- Summary Card -->
+                        <div class="wizard-summary-card glass-panel">
+                            <h4 class="summary-title">TOURNAMENT SUMMARY</h4>
+                            <div class="summary-specs">
+                                <div class="sum-item">
+                                    <span class="sum-label">Game</span>
+                                    <span class="sum-val" id="sum-game">BGMI</span>
+                                </div>
+                                <div class="sum-item">
+                                    <span class="sum-label">Tournament</span>
+                                    <span class="sum-val" id="sum-name">Daily Scrims</span>
+                                </div>
+                                <div class="sum-item">
+                                    <span class="sum-label">Squads</span>
+                                    <span class="sum-val" id="sum-teams">10 Teams</span>
+                                </div>
+                                <div class="sum-item">
+                                    <span class="sum-label">Matches</span>
+                                    <span class="sum-val" id="sum-matches">3 Matches</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-actions">
+                            <button class="nav-btn glass-btn" onclick="app.wizardNext(3)">&larr; Back</button>
+                            <button class="primary-btn glow-btn finalize-btn"
+                                onclick="app.finalizeTournamentCreation()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>Create & Open Leaderboard</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SCREEN 4: LEADERBOARD VIEW                     -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section id="screen-leaderboard" class="screen-view">
+                <!-- Leaderboard Header Controls -->
+                <div class="leaderboard-header-bar glass-panel">
+                    <div class="lb-title-group">
+                        <div class="lb-badges">
+                            <span id="lb-game-badge" class="badge-pill bgmi-badge">BGMI</span>
+                            <span id="lb-match-badge" class="badge-pill status-live">ACTIVE MATCH</span>
+                        </div>
+                        <h2 id="lb-tournament-name" class="lb-main-title">Grand Finals Scrims</h2>
+                    </div>
+
+                    <div class="lb-action-toolbar">
+                        <button class="nav-btn glass-btn" onclick="app.exportLeaderboardPNG()"
+                            title="Export high-resolution broadcast leaderboard image">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                            <span>Export Image (PNG)</span>
+                        </button>
+                        <button class="nav-btn glass-btn" onclick="app.copyStandingsText()"
+                            title="Copy standings table formatted for Discord / WhatsApp">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            <span>Copy Table</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Match Tabs Navigation -->
+                <div class="tabs-container glass-panel">
+                    <div class="tabs-scroll-wrapper" id="match-tabs-list">
+                        <!-- Populated dynamically: Match 1, Match 2... Overall Standings -->
+                    </div>
+                </div>
+
+                <!-- MATCH TAB CONTENT PANE -->
+                <div id="tab-pane-match" class="tab-pane active">
+                    <!-- Match Information Strip -->
+                    <div class="match-legend-strip glass-panel">
+                        <div class="legend-item">
+                            <span class="legend-dot green"></span>
+                            <span class="legend-text"><strong>1 Frag</strong> = 1 Point</span>
+                        </div>
+                        <div class="legend-divider"></div>
+                        <div class="legend-item" id="match-rules-preview">
+                            <span class="legend-dot gold"></span>
+                            <span class="legend-text" id="match-rules-summary">1st: 15 pts | 2nd: 12 pts | 3rd: 10
+                                pts</span>
+                        </div>
+                        <div class="legend-tools">
+                            <span class="legend-tip">💡 Tip: Use the position picker or +/- to quickly adjust
+                                scores.</span>
+                        </div>
+                    </div>
+
+                    <!-- Teams Match Table -->
+                    <div class="table-card glass-panel">
+                        <div class="table-scroll-container">
+                            <table class="esports-table match-input-table">
+                                <thead>
+                                    <tr>
+                                        <th class="th-num">#</th>
+                                        <th class="th-team">TEAM NAME</th>
+                                        <th class="th-pos">POSITION</th>
+                                        <th class="th-kills">KILLS / FRAGS</th>
+                                        <th class="th-pts">POS PTS</th>
+                                        <th class="th-pts">KILL PTS</th>
+                                        <th class="th-total">MATCH TOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="match-rows-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Sticky Save Action Bar -->
+                        <div class="table-bottom-bar">
+                            <div class="save-status-msg" id="save-status-indicator">
+                                <span class="status-dot"></span> All changes saved
+                            </div>
+                            <button class="primary-btn glow-btn big-save-btn" onclick="app.saveCurrentMatchData()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                    <polyline points="17 21 17 13 7 13 7 21" />
+                                    <polyline points="7 3 7 8 15 8" />
+                                </svg>
+                                <span>Save Match Data</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVERALL STANDINGS TAB CONTENT PANE -->
+                <div id="tab-pane-overall" class="tab-pane">
+                    <!-- Top 3 Podium Highlights -->
+                    <div class="podium-row" id="overall-podium-container">
+                        <!-- Populated dynamically with 2nd, 1st, 3rd podium cards -->
+                    </div>
+
+                    <!-- Complete Standings Table -->
+                    <div class="table-card glass-panel">
+                        <div class="table-top-info">
+                            <div class="table-title-group">
+                                <h3>OVERALL LEADERBOARD STANDINGS</h3>
+                                <p>Rankings are sorted by Grand Total Points, with Total Frags serving as the official
+                                    tie-breaker.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll-container">
+                            <table class="esports-table overall-standings-table">
+                                <thead id="overall-table-head">
+                                    <!-- Populated dynamically (Rank, Team, M1, M2..., Kills, Pos Pts, Kill Pts, TOTAL) -->
+                                </thead>
+                                <tbody id="overall-rows-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- CUSTOM POSITION SELECTOR POPOVER MODAL         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="position-picker-modal" class="custom-modal-backdrop hidden" onclick="app.closePositionPicker(event)">
+        <div class="position-picker-card glass-panel" onclick="event.stopPropagation()">
+            <div class="popover-header">
+                <div class="popover-title-box">
+                    <span class="popover-badge">POSITION PICKER</span>
+                    <h4 class="popover-title" id="picker-team-name">Select Rank for Team</h4>
+                </div>
+                <button class="close-x-btn" onclick="app.closePositionPicker()">✕</button>
+            </div>
+            <div class="positions-grid-picker" id="picker-positions-grid">
+                <!-- Dynamically generated position pills -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- SCORING RULES MODAL                            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="scoring-rules-modal" class="custom-modal-backdrop hidden" onclick="app.closeScoringModal(event)">
+        <div class="rules-modal-card glass-panel" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title-box">
+                    <span class="badge-pill gold-badge">OFFICIAL ESPORTS RULES</span>
+                    <h3 class="modal-title" id="scoring-modal-title">Free Fire & BGMI Scoring Matrix</h3>
+                </div>
+                <button class="close-x-btn" onclick="app.closeScoringModal()">✕</button>
+            </div>
+
+            <div class="scoring-tables-grid">
+                <!-- Free Fire Scoring Matrix -->
+                <div class="scoring-card glass-panel ff-scoring">
+                    <div class="scoring-card-header">
+                        <span class="game-emoji">🔥</span>
+                        <h4>Free Fire Rules</h4>
+                    </div>
+                    <div class="scoring-kill-banner">
+                        <span>Frag / Kill Point:</span>
+                        <strong class="highlight-green">1 Point</strong>
+                    </div>
+                    <div class="position-points-list" id="ff-points-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- BGMI Scoring Matrix -->
+                <div class="scoring-card glass-panel bgmi-scoring">
+                    <div class="scoring-card-header">
+                        <span class="game-emoji">🎯</span>
+                        <h4>BGMI Official Rules</h4>
+                    </div>
+                    <div class="scoring-kill-banner">
+                        <span>Frag / Kill Point:</span>
+                        <strong class="highlight-green">1 Point</strong>
+                    </div>
+                    <div class="position-points-list" id="bgmi-points-list">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="primary-btn glow-btn" onclick="app.closeScoringModal()">Close Rules</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-shelf"></div>
+
+    <!-- Hidden Canvas for PNG Broadcast Export -->
+    <canvas id="export-canvas" style="display: none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

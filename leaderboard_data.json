@@ -1,0 +1,485 @@
+{
+    "Free Fire": {
+        "Pool 1": {
+            "teams": [
+                "Chaos Vortex",
+                "HellBound",
+                "Hydra",
+                "MADMAX",
+                "Congress",
+                "Phonix",
+                "Dr Reddys Baddies",
+                "H4X E-Sports",
+                "Battle Cry"
+            ],
+            "num_matches": 2,
+            "matches": {
+                "1": {
+                    "Chaos Vortex": {
+                        "position": 7,
+                        "kills": 5
+                    },
+                    "HellBound": {
+                        "position": 8,
+                        "kills": 0
+                    },
+                    "Hydra": {
+                        "position": 3,
+                        "kills": 11
+                    },
+                    "MADMAX": {
+                        "position": 4,
+                        "kills": 11
+                    },
+                    "Congress": {
+                        "position": 6,
+                        "kills": 7
+                    },
+                    "Phonix": {
+                        "position": 2,
+                        "kills": 23
+                    },
+                    "Dr Reddy's Baddies": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "H4X E-Sports": {
+                        "position": 9,
+                        "kills": 0
+                    },
+                    "Battle Cry": {
+                        "position": 1,
+                        "kills": 6
+                    },
+                    "Dr Reddys Baddies": {
+                        "position": 5,
+                        "kills": 7
+                    }
+                },
+                "2": {
+                    "Chaos Vortex": {
+                        "position": 8,
+                        "kills": 4
+                    },
+                    "HellBound": {
+                        "position": 2,
+                        "kills": 8
+                    },
+                    "Hydra": {
+                        "position": 9,
+                        "kills": 7
+                    },
+                    "MADMAX": {
+                        "position": 5,
+                        "kills": 8
+                    },
+                    "Congress": {
+                        "position": 1,
+                        "kills": 11
+                    },
+                    "Phonix": {
+                        "position": 7,
+                        "kills": 19
+                    },
+                    "Dr Reddy's Baddies": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "H4X E-Sports": {
+                        "position": 4,
+                        "kills": 6
+                    },
+                    "Battle Cry": {
+                        "position": 3,
+                        "kills": 9
+                    },
+                    "Dr Reddys Baddies": {
+                        "position": 6,
+                        "kills": 4
+                    }
+                }
+            }
+        },
+        "Pool 2": {
+            "teams": [
+                "Zyro",
+                "BCCI",
+                "Arise",
+                "ThaTha",
+                "The Final Strike",
+                "Heroshima",
+                "BJP",
+                "Reddy",
+                "Warriors"
+            ],
+            "num_matches": 2,
+            "matches": {
+                "1": {
+                    "Zyro": {
+                        "position": 2,
+                        "kills": 10
+                    },
+                    "BCCI": {
+                        "position": 1,
+                        "kills": 9
+                    },
+                    "Arise": {
+                        "position": 5,
+                        "kills": 8
+                    },
+                    "ThaTha": {
+                        "position": 9,
+                        "kills": 0
+                    },
+                    "The Final Strike": {
+                        "position": 8,
+                        "kills": 1
+                    },
+                    "Heroshima": {
+                        "position": 4,
+                        "kills": 8
+                    },
+                    "BJP": {
+                        "position": 3,
+                        "kills": 6
+                    },
+                    "Reddy": {
+                        "position": 6,
+                        "kills": 4
+                    },
+                    "Warriors": {
+                        "position": 7,
+                        "kills": 1
+                    }
+                },
+                "2": {
+                    "Zyro": {
+                        "position": 4,
+                        "kills": 12
+                    },
+                    "BCCI": {
+                        "position": 1,
+                        "kills": 12
+                    },
+                    "Arise": {
+                        "position": 3,
+                        "kills": 2
+                    },
+                    "ThaTha": {
+                        "position": 5,
+                        "kills": 3
+                    },
+                    "The Final Strike": {
+                        "position": 7,
+                        "kills": 5
+                    },
+                    "Heroshima": {
+                        "position": 2,
+                        "kills": 14
+                    },
+                    "BJP": {
+                        "position": 8,
+                        "kills": 7
+                    },
+                    "Reddy": {
+                        "position": 9,
+                        "kills": 3
+                    },
+                    "Warriors": {
+                        "position": 6,
+                        "kills": 2
+                    }
+                }
+            }
+        },
+        "Finals": {
+            "teams": [
+                "Phonix",
+                "Congress",
+                "BattleCry",
+                "MADMAX",
+                "Hydra",
+                "Dr Reddy Baddies",
+                "BCCI",
+                "Zyro",
+                "Heroshima",
+                "BJP",
+                "Arise",
+                "Reddys"
+            ],
+            "num_matches": 2,
+            "matches": {
+                "1": {
+                    "Phonix": {
+                        "position": 4,
+                        "kills": 9
+                    },
+                    "Congress": {
+                        "position": 3,
+                        "kills": 12
+                    },
+                    "BattleCry": {
+                        "position": 9,
+                        "kills": 3
+                    },
+                    "MADMAX": {
+                        "position": 11,
+                        "kills": 4
+                    },
+                    "Hydra": {
+                        "position": 2,
+                        "kills": 13
+                    },
+                    "Dr Reddy Baddies": {
+                        "position": 8,
+                        "kills": 7
+                    },
+                    "BCCI": {
+                        "position": 6,
+                        "kills": 5
+                    },
+                    "Zyro": {
+                        "position": 5,
+                        "kills": 3
+                    },
+                    "Heroshima": {
+                        "position": 1,
+                        "kills": 21
+                    },
+                    "BJP": {
+                        "position": 12,
+                        "kills": 1
+                    },
+                    "Arise": {
+                        "position": 7,
+                        "kills": 8
+                    },
+                    "Reddys": {
+                        "position": 10,
+                        "kills": 1
+                    }
+                },
+                "2": {
+                    "Phonix": {
+                        "position": 1,
+                        "kills": 22
+                    },
+                    "Congress": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "BattleCry": {
+                        "position": 4,
+                        "kills": 8
+                    },
+                    "MADMAX": {
+                        "position": 5,
+                        "kills": 12
+                    },
+                    "Hydra": {
+                        "position": 10,
+                        "kills": 9
+                    },
+                    "Dr Reddy Baddies": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "BCCI": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Zyro": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Heroshima": {
+                        "position": 3,
+                        "kills": 13
+                    },
+                    "BJP": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Arise": {
+                        "position": 2,
+                        "kills": 15
+                    },
+                    "Reddys": {
+                        "position": 6,
+                        "kills": 4
+                    }
+                }
+            }
+        }
+    },
+    "BGMI": {
+        "Operation: Last Circle": {
+            "teams": [
+                "Defenders",
+                "Strength",
+                "Cheeta",
+                "OutLaws",
+                "AlterEgo",
+                "TeamLosers",
+                "Chaos",
+                "ZeroDamage",
+                "Shadow"
+            ],
+            "num_matches": 4,
+            "matches": {
+                "1": {
+                    "Defenders": {
+                        "position": 1,
+                        "kills": 11
+                    },
+                    "Strength": {
+                        "position": 5,
+                        "kills": 0
+                    },
+                    "Cheeta": {
+                        "position": 6,
+                        "kills": 0
+                    },
+                    "OutLaws": {
+                        "position": 8,
+                        "kills": 1
+                    },
+                    "AlterEgo": {
+                        "position": 2,
+                        "kills": 5
+                    },
+                    "TeamLosers": {
+                        "position": 9,
+                        "kills": 4
+                    },
+                    "Chaos": {
+                        "position": 3,
+                        "kills": 10
+                    },
+                    "ZeroDamage": {
+                        "position": 7,
+                        "kills": 1
+                    },
+                    "Shadow": {
+                        "position": 4,
+                        "kills": 1
+                    }
+                },
+                "2": {
+                    "Defenders": {
+                        "position": 5,
+                        "kills": 0
+                    },
+                    "Strength": {
+                        "position": 9,
+                        "kills": 0
+                    },
+                    "Cheeta": {
+                        "position": 1,
+                        "kills": 7
+                    },
+                    "OutLaws": {
+                        "position": 3,
+                        "kills": 1
+                    },
+                    "AlterEgo": {
+                        "position": 2,
+                        "kills": 8
+                    },
+                    "TeamLosers": {
+                        "position": 8,
+                        "kills": 1
+                    },
+                    "Chaos": {
+                        "position": 4,
+                        "kills": 3
+                    },
+                    "ZeroDamage": {
+                        "position": 7,
+                        "kills": 3
+                    },
+                    "Shadow": {
+                        "position": 6,
+                        "kills": 6
+                    }
+                },
+                "3": {
+                    "Defenders": {
+                        "position": 3,
+                        "kills": 6
+                    },
+                    "Strength": {
+                        "position": 5,
+                        "kills": 0
+                    },
+                    "Cheeta": {
+                        "position": 4,
+                        "kills": 3
+                    },
+                    "OutLaws": {
+                        "position": 6,
+                        "kills": 8
+                    },
+                    "AlterEgo": {
+                        "position": 1,
+                        "kills": 5
+                    },
+                    "TeamLosers": {
+                        "position": 8,
+                        "kills": 0
+                    },
+                    "Chaos": {
+                        "position": 2,
+                        "kills": 11
+                    },
+                    "ZeroDamage": {
+                        "position": 9,
+                        "kills": 0
+                    },
+                    "Shadow": {
+                        "position": 7,
+                        "kills": 0
+                    }
+                },
+                "4": {
+                    "Defenders": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Strength": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Cheeta": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "OutLaws": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "AlterEgo": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "TeamLosers": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Chaos": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "ZeroDamage": {
+                        "position": 0,
+                        "kills": 0
+                    },
+                    "Shadow": {
+                        "position": 0,
+                        "kills": 0
+                    }
+                }
+            }
+        }
+    }
+}
